@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Garaje {
@@ -7,6 +8,7 @@ public class Garaje {
     private int totalprecio;
     private int capacidadMaxima;
     private int vehiculosActuales;
+    private int cantidadVehiculos;
     
     public Garaje(int capacidadMaxima) {
         this.capacidadMaxima = capacidadMaxima;
@@ -41,9 +43,17 @@ public class Garaje {
         System.out.print("Ingrese modelo: ");
         String modelo = sc.nextLine();
 
-        System.out.print("Ingrese horas de estadía: ");
-        int horas = sc.nextInt();
-        sc.nextLine(); // Consumimos el salto de línea
+        int horas = 0;
+        try {
+            System.out.print("Ingrese horas de estadía: ");
+            horas = sc.nextInt(); // Ahora se usa la variable externa
+            sc.nextLine(); // Consumimos salto
+            // ... crear vehículo, lógica...
+        } catch (InputMismatchException e) {
+            System.out.println("Error: Debe ingresar un número entero válido.");
+        } catch (Exception e) {
+            System.out.println("Ocurrió un error inesperado: " + e.getMessage());
+        }
 
         Vehiculoprueba vehiculo = null;
 
@@ -64,8 +74,11 @@ public class Garaje {
                 totalprecio = ((Camion) vehiculo).getPrecio();
                 break;
         }
-        vehiculosActuales++;
+        
+        cantidadVehiculos++;
+        vehiculosActuales += vehiculo.getEspaciosOcupados();
         return vehiculo;
+        
     }
     
     public int getPrecio() {
@@ -83,4 +96,13 @@ public class Garaje {
     public void setVehiculosActuales(int cantidad) {
         this.vehiculosActuales = cantidad;
     }
+    
+    public int getCantidadVehiculos() {
+        return cantidadVehiculos;
+    }
+    
+    public void setCantidadVehiculos(int cantidad) {
+        this.cantidadVehiculos = cantidad;
+    }
+    
 }

@@ -1,6 +1,6 @@
 
 
-public class Vehiculoprueba {
+public abstract class Vehiculoprueba {
 	private String patente;
 	private String marca;
 	private String modelo;
@@ -36,15 +36,24 @@ public class Vehiculoprueba {
 		this.modelo = modelo;
 	}
 	
+	public abstract int getEspaciosOcupados(); { // Este método es abstracto
+	}
+	
+	public abstract int getPrecio(); {
+		
+	}
+	
 	//public void Estacionar() {
 	//	JOptionPane.showMessageDialog(null, "Qué vehiculo quieren estacionar?");
 	//}
 
 	@Override
 	public String toString() {
-		return "Vehiculoprueba [patente=" + patente + ", marca=" + marca + ", modelo=" + modelo + "]";
+	    return "Vehiculoprueba [patente=" + patente + 
+	           ", marca=" + marca + 
+	           ", modelo=" + modelo + 
+	           ", espacios: " + getEspaciosOcupados() + "]";
 	}
-	
 	
    
 }

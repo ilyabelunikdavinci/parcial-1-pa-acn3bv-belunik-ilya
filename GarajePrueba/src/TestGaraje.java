@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.Scanner;
 
 public class TestGaraje {
@@ -7,7 +8,7 @@ public class TestGaraje {
 
         Scanner sc = new Scanner(System.in);
 
-        Garaje garaje = new Garaje(10);
+        Garaje garaje = new Garaje(6);
         ArrayList<Vehiculoprueba> listaVehiculos = new ArrayList<>();
 
         int opcion;
@@ -27,7 +28,8 @@ public class TestGaraje {
 
             switch (opcion) {
 
-                case 1:
+            case 1:
+                if (garaje.getVehiculosActuales() < garaje.getCapacidadMaxima()) {
                     int tipo = garaje.Menu(); // Pedimos tipo de vehículo
                     Vehiculoprueba v = garaje.crearVehiculo(sc, tipo);
                     if (v != null) {
@@ -35,7 +37,10 @@ public class TestGaraje {
                         System.out.println("Vehículo registrado.");
                         System.out.println("Precio: $" + garaje.getPrecio());
                     }
-                    break;
+                } else {
+                    System.out.println("No hay espacio suficiente en el garaje.");
+                }
+                break;
 
                 case 2:
                     System.out.print("Ingrese patente a retirar: ");
@@ -43,12 +48,15 @@ public class TestGaraje {
 
                     boolean eliminado = false;
 
-                    for (Vehiculoprueba vehiculo : listaVehiculos) {
+                    Iterator<Vehiculoprueba> iter = listaVehiculos.iterator();
+                    while (iter.hasNext()) {
+                        Vehiculoprueba vehiculo = iter.next();
                         if (vehiculo.getPatente().equalsIgnoreCase(patente)) {
-                            listaVehiculos.remove(vehiculo);
+                            iter.remove(); // Eliminar seguro del iterador
                             eliminado = true;
                             System.out.println("Vehículo retirado.");
-                            garaje.setVehiculosActuales(garaje.getVehiculosActuales() - 1);
+                            garaje.setCantidadVehiculos(garaje.getCantidadVehiculos() - 1);
+                            garaje.setVehiculosActuales(garaje.getVehiculosActuales() - vehiculo.getEspaciosOcupados());
                             break;
                         }
                     }
@@ -72,12 +80,40 @@ public class TestGaraje {
 
                 case 4:
                     System.out.println("Capacidad máxima: " + garaje.getCapacidadMaxima());
-                    System.out.println("Vehículos actuales: " + garaje.getVehiculosActuales());
+                    System.out.println("Vehículos actuales: " + garaje.getCantidadVehiculos());
                     break;
 
-                case 5:
+                case 5: // Reportes
+                    int totalVehiculos = listaVehiculos.size();
+                    int autos = 0;
+                    int motos = 0;
+                    int camiones = 0;
+                    int espaciosOcupados = 0;
+                    int recaudacionTotal = 0;
+                    
+                    for (Vehiculoprueba vehiculo : listaVehiculos) {
+                        espaciosOcupados += vehiculo.getEspaciosOcupados();
+                        recaudacionTotal += vehiculo.getPrecio();
+                        if (vehiculo instanceof Auto) {
+                            autos++;
+                        } else if (vehiculo instanceof Moto) {
+                            motos++;
+                        } else if (vehiculo instanceof Camion) {
+                            camiones++;
+                        }
+                    }
+                    
+                    int capacidadMaxima = garaje.getCapacidadMaxima();
+                    int espacioLibre = capacidadMaxima - espaciosOcupados;
+                    
                     System.out.println("=== REPORTES ===");
-                    System.out.println("Total vehículos: " + listaVehiculos.size());
+                    System.out.println("Total vehículos: " + totalVehiculos);
+                    System.out.println("Autos: " + autos);
+                    System.out.println("Motos: " + motos);
+                    System.out.println("Camiones: " + camiones);
+                    System.out.println("Espacios ocupados: " + espaciosOcupados);
+                    System.out.println("Espacios libres: " + espacioLibre);
+                    System.out.println("Recaudación total: $" + recaudacionTotal);
                     break;
 
                 case 6:

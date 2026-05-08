@@ -28,8 +28,10 @@ public class Auto extends Vehiculoprueba {
 	@Override
 	public String toString() {
 		String infopadre = super.toString();
-		return infopadre + "Camíon [horas=" + horas + ", precio=" + precio + "]";
+		return infopadre + "Auto [horas=" + horas + ", precio=" + precio + ", Espacios: " + getEspaciosOcupados() + "]";
 	}
 	
-
+	public int getEspaciosOcupados() {
+        return 2;
+    }
 }

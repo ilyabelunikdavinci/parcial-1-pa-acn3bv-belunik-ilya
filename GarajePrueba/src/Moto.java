@@ -28,8 +28,12 @@ public class Moto extends Vehiculoprueba {
 	@Override
 	public String toString() {
 		String infopadre = super.toString();
-		return infopadre + "Camíon [horas=" + horas + ", precio=" + precio + "]";
+		return infopadre + "Moto [horas=" + horas + ", precio=" + precio + ", Espacios: " + getEspaciosOcupados() + "]";
 	}
+	
+	public int getEspaciosOcupados() {
+        return 1;
+    }
 	
 
 }
